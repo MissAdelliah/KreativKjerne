@@ -1,0 +1,37 @@
+{
+  "name": "kreativ-kjerne",
+  "version": "1.0.0",
+  "description": "Kreativ Kjerne AS - UGC and 3D-print website",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "dev:pages": "npm run build && wrangler pages dev dist",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MissAdelliah/KreativKjerne.git"
+  },
+  "keywords": [],
+  "author": "Silje Reppe",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/MissAdelliah/KreativKjerne/issues"
+  },
+  "homepage": "https://github.com/MissAdelliah/KreativKjerne#readme",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
+  }
+}

@@ -1,0 +1,28 @@
+﻿# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Cloudflare secrets
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
+
+# Testing
+coverage/
+test-results/
+playwright-report/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
