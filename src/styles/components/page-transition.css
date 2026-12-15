@@ -1,0 +1,61 @@
+/* ========================================
+   CROSS-DOCUMENT VIEW TRANSITIONS
+======================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* Sliding active profile */
+
+  ::view-transition-group(active-profile) {
+    animation-duration: 480ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::view-transition-old(active-profile),
+  ::view-transition-new(active-profile) {
+    animation-duration: 480ms;
+  }
+
+  /* Smooth page content transition */
+
+  ::view-transition-old(root) {
+    animation: page-fade-out 180ms ease both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-fade-in 350ms ease both;
+  }
+}
+
+@keyframes page-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-switch-link {
+    transition: none;
+  }
+}
