@@ -11,6 +11,7 @@ export default defineConfig({
     rolldownOptions: {
       input: {
         home: resolve(import.meta.dirname, "index.html"),
+        duo: resolve(import.meta.dirname, "ugc/index.html"),
         madeleine: resolve(import.meta.dirname, "ugc/madeleine/index.html"),
         daniel: resolve(import.meta.dirname, "ugc/daniel/index.html"),
         print: resolve(import.meta.dirname, "3d-print/index.html"),
