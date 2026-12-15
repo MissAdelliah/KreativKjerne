@@ -180,31 +180,6 @@
 }
 
 /* ========================================
-   CUSTOMER LOGOS
-======================================== */
-
-.ugc-brands {
-  padding-block: 2.5rem;
-}
-
-.ugc-brands h2 {
-  margin-bottom: 1.5rem;
-
-  font-size: 1.25rem;
-  text-align: center;
-}
-
-.ugc-brands .brand-viewport {
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-}
-
-.ugc-brands .brand-list {
-  width: max-content;
-  min-width: 100%;
-}
-
-/* ========================================
    PORTFOLIO SECTIONS
 ======================================== */
 

@@ -13,93 +13,6 @@
 }
 
 /* ========================================
-   BRAND CAROUSEL
-======================================== */
-
-.brand-strip {
-  margin-top: 1.5rem;
-}
-
-.brand-viewport {
-  overflow: hidden;
-}
-
-.brand-track {
-  display: flex;
-  width: max-content;
-}
-
-.brand-strip.is-ready .brand-track {
-  animation: brand-scroll 30s linear infinite;
-}
-
-.brand-list {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: space-around;
-
-  min-width: 100vw;
-  gap: 2rem;
-  padding-inline: 1rem;
-
-  list-style: none;
-}
-
-.brand-list li {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-
-  min-width: 5.5rem;
-  height: 2.75rem;
-}
-
-.brand-list img {
-  width: auto;
-  height: auto;
-  max-width: 7rem;
-  max-height: 2.75rem;
-  object-fit: contain;
-}
-
-.brand-placeholder {
-  display: grid;
-  place-items: center;
-
-  min-width: 5.5rem;
-  min-height: 2.75rem;
-  padding: 0.5rem;
-
-  background-color: var(--color-surface-light);
-  color: var(--color-muted);
-
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-@keyframes brand-scroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.brand-strip.is-paused .brand-track {
-  animation-play-state: paused;
-}
-
-@media (hover: hover) {
-  .brand-viewport:hover .brand-track {
-    animation-play-state: paused;
-  }
-}
-
-/* ========================================
    DESKTOP STATEMENT
 ======================================== */
 
@@ -360,27 +273,6 @@
   .home-hero .media-placeholder {
     aspect-ratio: 3.1 / 1;
     border-radius: 0;
-  }
-
-  /* Brands */
-
-  .brand-strip {
-    margin-top: 1.75rem;
-  }
-
-  .brand-list {
-    gap: 3rem;
-    padding-inline: 1.5rem;
-  }
-
-  .brand-list li {
-    min-width: 7rem;
-    height: 3rem;
-  }
-
-  .brand-list img {
-    max-width: 8rem;
-    max-height: 3rem;
   }
 
   /* Statement */
@@ -666,26 +558,5 @@
 
   .back-top:active {
     transform: scale(0.95);
-  }
-}
-
-/* REDUCED MOTION */
-
-/* ========================================
-   REDUCED MOTION
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .brand-strip.is-ready .brand-track {
-    animation: none;
-  }
-
-  .brand-viewport {
-    overflow-x: auto;
-  }
-
-  .brand-list[aria-hidden="true"],
-  .brand-list > li[aria-hidden="true"] {
-    display: none;
   }
 }

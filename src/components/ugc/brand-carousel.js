@@ -1,6 +1,25 @@
 import { brands } from "../../data/brands.js";
 import { escapeHtml } from "../../utils/dom.js";
 
+function renderBrand(brand) {
+  if (brand.image) {
+    return `
+      <img
+        src="${escapeHtml(brand.image)}"
+        alt="${escapeHtml(brand.name)}"
+        loading="lazy"
+        decoding="async"
+      >
+    `;
+  }
+
+  return `
+    <span class="brand-placeholder">
+      ${escapeHtml(brand.name)}
+    </span>
+  `;
+}
+
 function renderBrandGroup(duplicate = false) {
   const repeatedBrands = [...brands, ...brands, ...brands, ...brands];
 
@@ -13,22 +32,7 @@ function renderBrandGroup(duplicate = false) {
         .map(
           (brand, index) => `
             <li ${index >= brands.length ? 'aria-hidden="true"' : ""}>
-              ${
-                brand.image
-                  ? `
-                    <img
-                      src="${escapeHtml(brand.image)}"
-                      alt="${escapeHtml(brand.name)}"
-                      loading="lazy"
-                      decoding="async"
-                    >
-                  `
-                  : `
-                    <span class="brand-placeholder">
-                      ${escapeHtml(brand.name)}
-                    </span>
-                  `
-              }
+              ${renderBrand(brand)}
             </li>
           `,
         )
@@ -37,15 +41,13 @@ function renderBrandGroup(duplicate = false) {
   `;
 }
 
-export function renderBrandCarousel(title) {
+export function renderBrandCarousel(title = "") {
   return `
     <section
-      class="ugc-brands brand-strip"
-      aria-labelledby="ugc-brands-title"
+      class="brand-strip"
+      aria-label="${escapeHtml(title || "Samarbeidspartnere")}"
     >
-      <h2 id="ugc-brands-title">
-        ${escapeHtml(title)}
-      </h2>
+      ${title ? `<h2 class="brand-heading">${escapeHtml(title)}</h2>` : ""}
 
       <div class="brand-viewport">
         <div class="brand-track" data-brand-track></div>
@@ -55,6 +57,10 @@ export function renderBrandCarousel(title) {
 }
 
 export function initBrandCarousel(root = document) {
+  root.querySelectorAll("[data-brand-carousel]").forEach((element) => {
+    element.innerHTML = renderBrandCarousel(element.dataset.brandCarousel);
+  });
+
   root.querySelectorAll("[data-brand-track]").forEach((track) => {
     const strip = track.closest(".brand-strip");
 
