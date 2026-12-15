@@ -1,11 +1,8 @@
 import { profiles } from "../data/profiles.js";
 import { portfolios } from "../data/portfolio.js";
-
 import { renderProfileSwitch } from "../components/ugc/profile-switch.js";
 import { renderProfile } from "../components/ugc/profile.js";
-
 import { renderBrandCarousel, initBrandCarousel } from "../components/ugc/brand-carousel.js";
-
 import {
   renderVideoPortfolio,
   renderImagePortfolio,
