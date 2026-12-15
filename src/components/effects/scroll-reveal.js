@@ -9,18 +9,25 @@ export function initScrollReveal(root = document) {
 
   const observer = new IntersectionObserver(
     (entries) => {
-      const visibleEntries = entries.filter((entry) => entry.isIntersecting);
+      const visibleEntries = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort(
+          (a, b) =>
+            a.boundingClientRect.top - b.boundingClientRect.top ||
+            a.boundingClientRect.left - b.boundingClientRect.left,
+        );
 
       visibleEntries.forEach((entry, index) => {
-        entry.target.style.setProperty("--reveal-delay", `${Math.min(index, 3) * 80}ms`);
+        entry.target.style.setProperty("--reveal-delay", `${Math.min(index, 3) * 180}ms`);
 
         entry.target.classList.add("is-revealed");
+
         observer.unobserve(entry.target);
       });
     },
     {
-      threshold: 0.1,
-      rootMargin: "0px 0px -20px 0px",
+      threshold: 0.18,
+      rootMargin: "0px 0px -48px 0px",
     },
   );
 

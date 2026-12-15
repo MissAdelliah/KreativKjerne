@@ -3,6 +3,7 @@ import { portfolios } from "../data/portfolio.js";
 import { renderProfileSwitch } from "../components/ugc/profile-switch.js";
 import { renderProfile } from "../components/ugc/profile.js";
 import { renderBrandCarousel, initBrandCarousel } from "../components/ugc/brand-carousel.js";
+import { initScrollReveal } from "../components/effects/scroll-reveal.js";
 import {
   renderVideoPortfolio,
   renderImagePortfolio,
@@ -37,7 +38,7 @@ export function initUGC() {
     <div class="container ugc-portfolios">
 
       ${renderVideoPortfolio(profile, portfolio.videos)}
-      ${renderImagePortfolio(profile, portfolio.images)}
+  ${renderImagePortfolio(profile, portfolio.images.slice(0, 12))}
 
       <section
         class="ugc-contact-section"
@@ -65,7 +66,7 @@ export function initUGC() {
 
   initBrandCarousel(root);
   initPortfolioVideos(root);
-
+  initScrollReveal(root);
   const backTop = root.querySelector(".ugc-back-top");
 
   function updateBackTop() {
