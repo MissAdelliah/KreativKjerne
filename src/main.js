@@ -1,5 +1,5 @@
 import "@fontsource-variable/rethink-sans";
-
+import { initUGC } from "./pages/ugc.js";
 import { renderHeader } from "./components/layout/header.js";
 import { renderFooter } from "./components/layout/footer.js";
 import { renderContactForm } from "./components/forms/contact-form.js";
@@ -32,7 +32,6 @@ async function initPage() {
     case "duo":
     case "madeleine":
     case "daniel": {
-      const { initUGC } = await import("./pages/ugc.js");
       initUGC();
       break;
     }
