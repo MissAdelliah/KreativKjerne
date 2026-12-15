@@ -1,0 +1,428 @@
+/* ========================================
+   FAQ PAGE
+======================================== */
+
+.faq-page {
+  --faq-content-width: 46rem;
+  --faq-dark: #1a1a1a;
+  --faq-light: var(--color-surface-light);
+  --faq-gap: 0.5rem;
+
+  min-width: 0;
+}
+
+.faq-content.container {
+  display: grid;
+  gap: 2rem;
+
+  width: 100%;
+  max-width: var(--faq-content-width);
+
+  margin-inline: auto;
+  padding-block: 1rem 3.5rem;
+}
+
+/* ========================================
+   PAGE TITLE
+======================================== */
+
+.faq-page-title {
+  font-size: var(--font-size-h1, 1.25rem);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ========================================
+   FAQ GROUPS
+======================================== */
+
+.faq-groups {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.faq-group {
+  display: grid;
+  gap: 1.5rem;
+
+  min-width: 0;
+}
+
+/* Category heading */
+
+.faq-group-title {
+  position: relative;
+
+  width: fit-content;
+  min-width: 4.5rem;
+  margin-inline: auto;
+  padding: 0 0.75rem 0.5rem;
+
+  border-bottom: 0.0625rem solid var(--color-border);
+
+  font-size: var(--font-size-body, 1rem);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ========================================
+   ACCORDION LIST
+======================================== */
+
+.faq-list {
+  display: grid;
+  gap: var(--faq-gap);
+}
+
+.faq-item {
+  min-width: 0;
+
+  background-color: var(--faq-light);
+  color: var(--color-text);
+
+  border-radius: 1rem;
+
+  transition: background-color 250ms ease;
+}
+
+/* UGC */
+
+.faq-group--ugc .faq-item {
+  background-color: var(--faq-light);
+  color: var(--color-text);
+}
+
+/* 3D Print */
+
+.faq-group--print .faq-item {
+  background-color: var(--faq-dark);
+  color: var(--color-white);
+}
+
+/* ========================================
+   QUESTION
+======================================== */
+
+.faq-question {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+
+  min-height: 3.25rem;
+  padding: 0.875rem 1.125rem;
+
+  border-radius: inherit;
+
+  font-size: var(--font-size-body, 1rem);
+  font-weight: 500;
+  line-height: 1.5;
+
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Remove native disclosure marker */
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question::marker {
+  content: "";
+}
+
+/* Keyboard focus */
+
+.faq-question:focus-visible {
+  outline: 0.125rem solid var(--color-brand);
+  outline-offset: 0.2rem;
+}
+
+/* ========================================
+   CHEVRON
+======================================== */
+
+.faq-chevron {
+  display: block;
+
+  width: 1rem;
+  height: 1rem;
+
+  flex-shrink: 0;
+
+  transition: transform 300ms ease;
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* ========================================
+   ANSWER
+======================================== */
+
+.faq-answer {
+  margin-inline: 1.125rem;
+  padding-block: 0.875rem 1.25rem;
+
+  border-top: 0.0625rem solid var(--color-border);
+
+  font-size: var(--font-size-body, 1rem);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.faq-answer p {
+  margin: 0;
+}
+
+.faq-answer p + p {
+  margin-top: 0.875rem;
+}
+
+/* Divider for dark accordion */
+
+.faq-group--print .faq-answer {
+  border-top-color: rgb(255 255 255 / 30%);
+}
+
+/* Opening animation */
+
+.faq-item[open] .faq-answer {
+  animation: faq-answer-in 300ms ease both;
+}
+
+@keyframes faq-answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   CONTACT
+======================================== */
+
+.faq-contact {
+  display: grid;
+  gap: 2rem;
+
+  text-align: center;
+}
+
+.faq-contact p {
+  font-size: var(--font-size-body, 1rem);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.faq-contact p a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+
+  transition: color var(--transition);
+}
+
+.faq-contact p a:hover {
+  color: var(--color-brand);
+}
+
+/* Contact button */
+
+.faq-contact-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 3rem;
+  margin-inline: auto;
+  padding: 0.75rem 1.5rem;
+
+  background-color: var(--color-surface-light);
+  color: var(--color-text);
+
+  border: 0.0625rem solid var(--color-text);
+  border-radius: var(--radius-pill);
+
+  font-size: var(--font-size-button, 1rem);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.faq-contact-button:hover,
+.faq-contact-button:active {
+  background-color: var(--color-text);
+  color: var(--color-white);
+}
+
+.faq-contact-button:active {
+  transform: translateY(0.125rem);
+}
+
+.faq-contact-button:focus-visible {
+  outline: 0.125rem solid var(--color-brand);
+  outline-offset: 0.25rem;
+}
+
+/* ========================================
+   BACK TO TOP
+======================================== */
+
+.faq-bottom {
+  display: none;
+}
+
+.faq-back-top {
+  display: grid;
+  place-items: center;
+
+  width: 3.5rem;
+  height: 3.5rem;
+
+  background-color: #f9d5dd;
+  color: var(--color-text);
+
+  border-radius: 50%;
+
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.faq-back-top svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.faq-back-top:hover {
+  background-color: var(--color-brand);
+  color: var(--color-white);
+
+  transform: translateY(-0.2rem);
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (min-width: 48rem) {
+  .faq-content.container {
+    gap: 2.5rem;
+    padding-block: 2rem 4rem;
+  }
+
+  .faq-page-title {
+    font-size: 2rem;
+    font-weight: 600;
+  }
+
+  .faq-groups {
+    gap: 2.75rem;
+  }
+
+  .faq-question {
+    min-height: 3.5rem;
+    padding: 1rem 1.75rem;
+  }
+
+  .faq-answer {
+    margin-inline: 1.75rem;
+    padding-block: 1rem 1.5rem;
+  }
+
+  .faq-contact-button {
+    max-width: 28rem;
+  }
+}
+
+/* ========================================
+   DESKTOP
+======================================== */
+
+@media (min-width: 64rem) {
+  .faq-content.container {
+    gap: 3rem;
+
+    padding-block: 2.5rem 5rem;
+  }
+
+  .faq-page-title {
+    font-size: 2rem;
+  }
+
+  .faq-group-title {
+    min-width: 7rem;
+    font-size: 1.2rem;
+  }
+
+  .faq-group {
+    gap: 1rem;
+  }
+
+  .faq-question,
+  .faq-answer {
+    font-size: 1.2rem;
+  }
+
+  .faq-question {
+    min-height: 3.75rem;
+  }
+
+  .faq-item {
+    border-radius: 0.875rem;
+  }
+
+  .faq-contact {
+    gap: 1.5rem;
+  }
+
+  /* Desktop design uses a text link */
+
+  .faq-contact-button {
+    display: none;
+  }
+
+  .faq-bottom.container {
+    display: flex;
+    justify-content: flex-end;
+
+    padding-block: 1rem 5rem;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item,
+  .faq-chevron,
+  .faq-contact-button,
+  .faq-back-top {
+    transition: none;
+  }
+
+  .faq-item[open] .faq-answer {
+    animation: none;
+  }
+
+  .faq-contact-button:active,
+  .faq-back-top:hover {
+    transform: none;
+  }
+}

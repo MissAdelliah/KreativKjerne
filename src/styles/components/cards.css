@@ -1,0 +1,49 @@
+.media-placeholder {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  overflow: hidden;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.media-placeholder > span {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+
+  padding: 0.75rem;
+  font-size: 1rem;
+}
+
+.media-placeholder .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.media-placeholder img,
+.media-placeholder video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-placeholder--portrait {
+  aspect-ratio: 3 / 4;
+}
+
+.media-placeholder--video {
+  aspect-ratio: 9 / 16;
+}
+
+.media-placeholder--landscape {
+  aspect-ratio: 16 / 9;
+}
+
+.media-placeholder--square {
+  aspect-ratio: 1;
+}

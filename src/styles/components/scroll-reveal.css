@@ -1,0 +1,83 @@
+/* ========================================
+   PORTFOLIO SCROLL REVEAL
+======================================== */
+
+.portfolio-reveal {
+  --reveal-duration: 1400ms;
+  --reveal-easing: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  opacity: 0;
+  translate: 0 3.5rem;
+  scale: 0.94;
+
+  transition:
+    opacity 1100ms ease,
+    translate var(--reveal-duration) var(--reveal-easing),
+    scale var(--reveal-duration) var(--reveal-easing),
+    clip-path var(--reveal-duration) var(--reveal-easing),
+    box-shadow var(--reveal-duration) ease;
+
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* ========================================
+   VIDEO PORTFOLIO
+======================================== */
+
+.ugc-video-card.portfolio-reveal {
+  box-shadow: 0 1.5rem 2.5rem rgb(0 0 0 / 18%);
+}
+
+.ugc-video-card.portfolio-reveal.is-revealed {
+  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 5%);
+}
+
+/* ========================================
+   IMAGE PORTFOLIO – CURTAIN REVEAL
+======================================== */
+
+.ugc-gallery-item.portfolio-reveal {
+  clip-path: inset(0 0 40% 0 round var(--radius-image));
+
+  transform-origin: center bottom;
+}
+
+.ugc-gallery-item.portfolio-reveal.is-revealed {
+  clip-path: inset(0 0 0 0 round var(--radius-image));
+}
+
+/* ========================================
+   REVEALED STATE
+======================================== */
+
+.portfolio-reveal.is-revealed {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.portfolio-reveal:focus-within {
+  opacity: 1;
+  translate: none;
+  scale: 1;
+  clip-path: none;
+  transition: none;
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-reveal {
+    opacity: 1;
+    translate: none;
+    scale: 1;
+    clip-path: none;
+    transition: none;
+  }
+}
