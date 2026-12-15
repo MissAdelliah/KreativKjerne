@@ -79,6 +79,8 @@
 
   width: 7rem;
   height: 3rem;
+
+  background-color: transparent;
 }
 
 .brand-list img {
@@ -88,6 +90,21 @@
   height: 100%;
 
   object-fit: contain;
+  object-position: center;
+
+  filter: grayscale(100%);
+  opacity: 0.8;
+
+  transition:
+    filter 350ms ease,
+    opacity 350ms ease;
+}
+
+/* Colour on hover */
+
+.brand-list li:hover img {
+  filter: grayscale(0%);
+  opacity: 1;
 }
 
 /* Placeholder */
@@ -187,5 +204,9 @@
   .brand-list[aria-hidden="true"],
   .brand-list li[aria-hidden="true"] {
     display: none;
+  }
+
+  .brand-list img {
+    transition: none;
   }
 }

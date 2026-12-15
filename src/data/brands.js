@@ -1,18 +1,22 @@
 export const brands = [
   {
-    name: "Logo 1",
-    image: "",
+    name: "Garnier",
+    image: "/assets/images/brands/garnier.png",
   },
   {
-    name: "Logo 2",
-    image: "",
+    name: "ICANIWILL",
+    image: "/assets/images/brands/icaniwill.png",
   },
   {
-    name: "Logo 3",
-    image: "",
+    name: "Jif",
+    image: "/assets/images/brands/jif.png",
   },
   {
-    name: "Logo 4",
-    image: "",
+    name: "NA-KD",
+    image: "/assets/images/brands/nakd.svg",
+  },
+  {
+    name: "Tanrevel",
+    image: "/assets/images/brands/tanrevel.png",
   },
 ];

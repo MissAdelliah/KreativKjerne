@@ -1,3 +1,4 @@
+import { initProfileTransition } from "./components/ugc/profile-transition.js";
 import "@fontsource-variable/rethink-sans";
 import { initUGC } from "./pages/ugc.js";
 import { renderHeader } from "./components/layout/header.js";
@@ -33,6 +34,7 @@ async function initPage() {
     case "madeleine":
     case "daniel": {
       initUGC();
+      initProfileTransition();
       break;
     }
 

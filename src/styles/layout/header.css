@@ -32,13 +32,12 @@
 }
 
 /* Current page */
-
 .header-page {
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
+  color: var(--color-brand);
 }
-
 /* Desktop elements */
 
 .desktop-nav,
@@ -147,11 +146,19 @@
   transition: color var(--transition);
 }
 
+/* Navigation hover */
+
 .mobile-menu a:hover,
+.desktop-nav a:hover {
+  color: var(--color-brand);
+}
+
+/* Active navigation */
+
 .mobile-menu a[aria-current="page"],
-.desktop-nav a:hover,
 .desktop-nav a[aria-current="page"] {
   color: var(--color-brand);
+  font-weight: 600;
 }
 
 /* Hide page label while menu is open */

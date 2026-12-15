@@ -11,17 +11,63 @@
 ======================================== */
 
 .profile-switch {
+  --indicator-start: 0;
+  --indicator-width: 0.285714;
+  --switch-padding: 0.1875rem;
+
+  position: relative;
+  isolation: isolate;
+
   display: grid;
-  grid-template-columns: 0.9fr 1.25fr 1fr;
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.25fr)
+    minmax(0, 1fr);
 
   width: 100%;
   max-width: 30rem;
   margin: 0 auto 1.5rem;
-  padding: 0.1875rem;
+  padding: var(--switch-padding);
 
   border: 0.0625rem solid var(--color-text);
   border-radius: var(--radius-pill);
 }
+
+/* Sliding background */
+
+.profile-switch::before {
+  content: "";
+  position: absolute;
+
+  top: var(--switch-padding);
+  bottom: var(--switch-padding);
+
+  left: calc(var(--switch-padding) + (100% - 2 * var(--switch-padding)) * var(--indicator-start));
+
+  width: calc((100% - 2 * var(--switch-padding)) * var(--indicator-width));
+
+  background-color: var(--color-brand);
+  border-radius: var(--radius-pill);
+
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Madeleine */
+
+.profile-switch:has(.profile-switch-link:nth-of-type(2).is-active) {
+  --indicator-start: 0.285714;
+  --indicator-width: 0.396825;
+}
+
+/* Daniel */
+
+.profile-switch:has(.profile-switch-link:nth-of-type(3).is-active) {
+  --indicator-start: 0.682539;
+  --indicator-width: 0.317461;
+}
+
+/* Navigation links */
 
 .profile-switch-link {
   display: flex;
@@ -29,8 +75,9 @@
   justify-content: center;
 
   min-height: 2.75rem;
-  padding: 0.65rem 0.75rem;
+  padding: 0.65rem 0.5rem;
 
+  background-color: transparent;
   border-radius: var(--radius-pill);
 
   color: var(--color-text);
@@ -38,21 +85,32 @@
   font-weight: 500;
   text-decoration: none;
   text-align: center;
-
-  transition:
-    background-color 350ms ease,
-    color 350ms ease;
-}
-
-.profile-switch-link:not(.is-active):hover {
-  background-color: var(--color-surface);
 }
 
 .profile-switch-link.is-active {
-  background-color: var(--color-brand);
+  background-color: transparent;
   color: var(--color-white);
+}
 
-  view-transition-name: active-profile;
+/* Animation */
+
+.profile-switch.is-sliding::before {
+  transition:
+    left 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.profile-switch.is-sliding .profile-switch-link {
+  transition: color 250ms ease;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-switch.is-sliding::before,
+  .profile-switch.is-sliding .profile-switch-link {
+    transition: none;
+  }
 }
 /* ========================================
    PROFILE CARD
@@ -798,5 +856,66 @@
   .ugc-video-card:hover .ugc-phone,
   .ugc-back-top:hover {
     transform: none;
+  }
+}
+/* ========================================
+   MOBILE PROFILE ADJUSTMENTS
+======================================== */
+
+@media (max-width: 47.999rem) {
+  .ugc-profile-media {
+    display: contents;
+  }
+
+  .ugc-profile-content {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .ugc-contact-button {
+    grid-column: 1;
+    grid-row: 3;
+
+    justify-self: stretch;
+    justify-content: center;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  /* Social media pills */
+
+  .ugc-social {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+
+    width: 100%;
+  }
+
+  .ugc-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    padding: 0.65rem 0.5rem;
+
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* Space above profile navigation */
+
+  .ugc-introduction {
+    padding-top: 1rem;
+  }
+}
+
+/* Smaller mobile screens */
+
+@media (max-width: 23rem) {
+  .ugc-social {
+    grid-template-columns: 1fr;
   }
 }

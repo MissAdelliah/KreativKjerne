@@ -3,11 +3,15 @@ import { icon } from "../ui/icons.js";
 import { initMobileMenu } from "./mobile-menu.js";
 
 function renderNavigation(page, mobile = false) {
+  const currentPath = window.location.pathname.replace(/\/+$/, "");
+
   return navigation
     .map(({ label, href }) => {
+      const navigationPath = href.replace(/\/+$/, "");
+
       const isActive =
-        href === window.location.pathname ||
-        (label === "UGC" && ["madeleine", "daniel"].includes(page));
+        navigationPath === currentPath ||
+        (navigationPath === "/ugc" && ["duo", "madeleine", "daniel"].includes(page));
 
       return `
         <li>
