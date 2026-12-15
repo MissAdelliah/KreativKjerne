@@ -1,21 +1,207 @@
-﻿<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="nb">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3D-print | Kreativ Kjerne</title>
-    <link rel="stylesheet" href="/src/styles/index.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <meta
+      name="description"
+      content="Kreativ Kjerne tilbyr 3D-print, egne produkter og spesialtilpassede løsninger fra idé til ferdig produkt."
+    />
+
+    <title>3D – Print | Kreativ Kjerne</title>
+
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/index.css" />
     <script type="module" src="/src/main.js"></script>
-</head>
-<body data-page="print">
+  </head>
+
+  <body data-page="print" id="top">
     <a class="skip-link" href="#main-content">Hopp til hovedinnhold</a>
 
     <header id="header"></header>
 
-    <main id="main-content">
-        <h1>3D-print</h1>
+    <main id="main-content" class="print-page" tabindex="-1">
+      <h1 class="visually-hidden">3D-print</h1>
+
+      <!-- Hero -->
+
+      <section class="print-hero" aria-label="Våre 3D-printede produkter">
+        <img
+          src="/assets/images/products/hero.jpg"
+          alt="Et utvalg av 3D-printede bilderammer, vaser og isbjørner"
+          fetchpriority="high"
+        />
+      </section>
+
+      <div class="container print-content">
+        <!-- Products -->
+
+        <section class="print-products" aria-labelledby="products-title">
+          <h2 id="products-title">Våre produkter</h2>
+
+          <div class="print-product-grid">
+            <article class="print-product">
+              <img
+                src="/assets/images/products/frame.jpg"
+                alt="Vintage Cake Topping-bilderamme"
+                loading="lazy"
+                decoding="async"
+              />
+
+              <div class="print-product-info">
+                <h3>Vintage Cake Topping Bilderamme</h3>
+                <p>Standard 10 × 15 cm</p>
+                <p>349,-</p>
+                <p>Valgfri farge</p>
+              </div>
+            </article>
+
+            <article class="print-product">
+              <img
+                src="/assets/images/products/isbjørn.jpg"
+                alt="Tre 3D-printede isbjørner"
+                loading="lazy"
+                decoding="async"
+              />
+
+              <div class="print-product-info">
+                <h3>Isbjørner</h3>
+                <p>Hengende – stående</p>
+                <p>59,-</p>
+                <p>Velg mellom hvit eller off-white</p>
+              </div>
+            </article>
+          </div>
+
+          <a class="print-button" href="https://kreativkjerne.myshopify.com/">
+            Utforsk våre produkter her!
+          </a>
+        </section>
+
+        <!-- Video -->
+
+        <section
+          class="print-video-section"
+          aria-label="Introduksjon til våre 3D-printede produkter"
+        >
+          <video class="print-video" preload="metadata" controls playsinline>
+            <source src="/assets/images/products/frame.mp4" type="video/mp4" />
+
+            Nettleseren din støtter ikke videoavspilling.
+          </video>
+        </section>
+        <!-- Information -->
+
+        <section class="print-information" aria-labelledby="print-information-title">
+          <h2 id="print-information-title" class="print-information-title">3D – Printing</h2>
+
+          <div class="print-info-panel">
+            <!-- Introduction -->
+
+            <div class="print-intro">
+              <h3 id="print-intro-title">Fra idé til ferdig produkt</h3>
+
+              <div
+                class="print-intro-text"
+                role="region"
+                aria-labelledby="print-intro-title"
+                tabindex="0"
+              >
+                <p>
+                  Har du en idé, en modell eller noe du gjerne skulle hatt laget? Vi tilbyr 3D-print
+                  av både ferdige modeller og produkter som må tilpasses før produksjon.
+                </p>
+
+                <p>
+                  Enten du trenger en prototype, en reservedel, dekor eller noe helt unikt, hjelper
+                  vi deg med å finne en løsning som fungerer.
+                </p>
+
+                <p>
+                  Har du allerede en ferdig 3D-modell, kan du sende den til oss for vurdering. Har
+                  du bare en idé eller et bilde av det du ønsker å lage, kan vi også hjelpe med
+                  modellering og tilpasning før print.
+                </p>
+
+                <p>Vi er i full gang med å designe våre helt egne produkter også!</p>
+              </div>
+            </div>
+
+            <!-- Possibilities -->
+
+            <div class="print-possibilities">
+              <h3>Hva kan vi lage?</h3>
+
+              <p>Mulighetene med 3D-print er mange. Vi kan blant annet produsere:</p>
+
+              <ul>
+                <li>Prototyper og konseptmodeller</li>
+                <li>Reservedeler og praktiske komponenter</li>
+                <li>Skilt, logoer og dekorasjoner</li>
+                <li>Personlige produkter og gaver</li>
+                <li>Organisering og oppbevaringsløsninger</li>
+                <li>Spesialtilpassede deler</li>
+                <li>Egne design og modeller</li>
+              </ul>
+
+              <p>
+                <strong>Har du noe annet i tankene?</strong>
+              </p>
+
+              <p>Send oss idéen din, så ser vi sammen på mulighetene!</p>
+            </div>
+
+            <!-- Process -->
+
+            <div class="print-process">
+              <h3>Slik fungerer prosessen</h3>
+
+              <ol>
+                <li>
+                  <h4>Send oss idéen din</h4>
+                  <p>
+                    Fortell oss hva du ønsker å lage, og legg gjerne ved bilder, skisser, mål eller
+                    en eksisterende 3D-fil.
+                  </p>
+                </li>
+
+                <li>
+                  <h4>Vurdering og tilpasning</h4>
+                  <p>
+                    Vi vurderer størrelse, materialvalg og produksjonstid, samt eventuelle behov for
+                    modellering eller tilpasning.
+                  </p>
+                </li>
+
+                <li>
+                  <h4>Produksjon</h4>
+                  <p>
+                    Når vi er enige om løsning og pris, klargjør vi modellen og starter
+                    3D-printingen.
+                  </p>
+                </li>
+
+                <li>
+                  <h4>Ferdig produkt</h4>
+                  <p>
+                    Produktet etterbehandles ved behov og klargjøres for henting eller levering.
+                  </p>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Contact -->
+
+          <a class="print-button print-contact-button" href="/kontakt/#contact-form">
+            Kontakt oss!
+          </a>
+        </section>
+      </div>
     </main>
 
     <footer id="footer"></footer>
-</body>
+  </body>
 </html>

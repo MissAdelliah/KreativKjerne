@@ -39,7 +39,7 @@ export const profiles = {
     contactLabel: "Kontakt Madeleine",
     formType: "madeleine",
 
-    image: "",
+    image: "/assets/images/profiles/madde.jpg",
     imageAlt: "Portrett av Madeleine",
 
     description: [
@@ -73,7 +73,7 @@ export const profiles = {
     contactLabel: "Kontakt Daniel",
     formType: "daniel",
 
-    image: "",
+    image: "/assets/images/profiles/daniel.jpg",
     imageAlt: "Portrett av Daniel",
 
     description: [
