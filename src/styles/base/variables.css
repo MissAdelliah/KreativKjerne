@@ -1,0 +1,45 @@
+:root {
+  /* Brand and neutral colors */
+  --color-brand: #c91450;
+  --color-text: #1a1a1a;
+  --color-white: #ffffff;
+  --color-surface: #f3efeb;
+  --color-surface-light: #faf8f6;
+  --color-border: #d8d3cf;
+  --color-muted: #595653;
+  --color-error: #a51b38;
+  --color-success: #237747;
+
+  /* Layout colors */
+  --color-background: var(--color-white);
+  --color-header: var(--color-white);
+  --color-footer: var(--color-surface);
+  --color-form: var(--color-surface);
+
+  /* Button colors */
+  --color-button: var(--color-text);
+  --color-button-text: var(--color-white);
+  --color-button-hover: var(--color-brand);
+
+  /* Typography */
+  --font-primary: "Rethink Sans Variable", Arial, sans-serif;
+
+  /* Layout */
+  --page-gutter: 1.75rem;
+  --content-width: 65rem;
+
+  /* Border radius */
+  --radius-image: 0.75rem;
+  --radius-card: 0.5rem;
+  --radius-form: 0.875rem;
+  --radius-pill: 99rem;
+
+  /* Transitions */
+  --transition: 220ms ease;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --page-gutter: 2rem;
+  }
+}
