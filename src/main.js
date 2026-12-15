@@ -38,6 +38,18 @@ async function initPage() {
       break;
     }
 
+    case "contact": {
+      const { initContact } = await import("./pages/contact.js");
+      initContact();
+      break;
+    }
+
+    case "faq": {
+      const { initFAQ } = await import("./pages/faq.js");
+      initFAQ();
+      break;
+    }
+
     default:
       break;
   }

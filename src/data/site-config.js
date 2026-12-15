@@ -2,9 +2,10 @@ export const siteConfig = {
   name: "Kreativ Kjerne AS",
 
   // Confirmed contact information
-  email: "",
-  madeleineEmail: "",
-  danielEmail: "",
+  email: "kontakt@kreativkjerne.no",
+
+  madeleineEmail: "madeleine@kreativkjerne.no",
+  danielEmail: "daniel@kreativkjerne.no",
 
   madeleinePhone: "",
   danielPhone: "",

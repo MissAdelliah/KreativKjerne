@@ -1,21 +1,93 @@
-﻿<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="nb">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <meta
+      name="description"
+      content="Kontakt Kreativ Kjerne for UGC, 3D-print og kreative samarbeid."
+    />
+
     <title>Kontakt | Kreativ Kjerne</title>
-    <link rel="stylesheet" href="/src/styles/index.css">
+
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/index.css" />
     <script type="module" src="/src/main.js"></script>
-</head>
-<body data-page="contact">
-    <a class="skip-link" href="#main-content">Hopp til hovedinnhold</a>
+  </head>
+
+  <body data-page="contact" id="top">
+    <a class="skip-link" href="#main-content"> Hopp til hovedinnhold </a>
 
     <header id="header"></header>
 
-    <main id="main-content">
-        <h1>Kontakt</h1>
+    <main id="main-content" class="contact-page" tabindex="-1">
+      <!-- Contact profiles -->
+
+      <section class="container contact-profiles" aria-labelledby="contact-title">
+        <h1 id="contact-title" class="contact-page-title">Kontakt oss</h1>
+
+        <!-- Mobile profile switch -->
+
+        <div class="contact-switch" role="group" aria-label="Velg kontaktperson">
+          <button
+            type="button"
+            class="contact-switch-button"
+            data-contact-person="madeleine"
+            aria-pressed="true"
+          >
+            Madeleine
+          </button>
+
+          <button
+            type="button"
+            class="contact-switch-button"
+            data-contact-person="daniel"
+            aria-pressed="false"
+          >
+            Daniel
+          </button>
+        </div>
+
+        <div class="contact-profile-list" data-contact-profiles></div>
+      </section>
+
+      <!-- Introduction -->
+
+      <section class="container contact-enquiries" aria-labelledby="enquiries-title">
+        <h2 id="enquiries-title">
+          Henvendelser<span class="contact-desktop-title"> for UGC &amp; 3D – Printing</span>
+        </h2>
+
+        <p>Send oss en brief, en produktlenke eller noen setninger om det du jobber med.</p>
+
+        <p>Vi svarer innen tre dager.</p>
+      </section>
+
+      <!-- Shared contact form -->
+
+      <section class="container contact-form-section" aria-label="Send oss en henvendelse">
+        <div class="contact-team">
+          <p class="contact-team-statement">– Vi gleder oss til å samarbeide med deg</p>
+
+          <img
+            src="/assets/images/team/team-3.jpg"
+            alt="Daniel og Madeleine"
+            loading="lazy"
+            decoding="async"
+          />
+
+          <p class="contact-team-signature">
+            – Daniel &amp;<br />
+            Madeleine
+          </p>
+        </div>
+
+        <div id="contact-form" data-contact-form="general"></div>
+      </section>
     </main>
 
     <footer id="footer"></footer>
-</body>
+  </body>
 </html>

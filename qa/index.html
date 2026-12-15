@@ -1,21 +1,66 @@
-﻿<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="nb">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spørsmål og svar | Kreativ Kjerne</title>
-    <link rel="stylesheet" href="/src/styles/index.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <meta
+      name="description"
+      content="Finn svar på ofte stilte spørsmål om UGC, bruksrettigheter, samarbeid og 3D-print hos Kreativ Kjerne."
+    />
+
+    <title>Q&A | Kreativ Kjerne</title>
+
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/index.css" />
     <script type="module" src="/src/main.js"></script>
-</head>
-<body data-page="faq">
-    <a class="skip-link" href="#main-content">Hopp til hovedinnhold</a>
+  </head>
+
+  <body data-page="faq" id="top">
+    <a class="skip-link" href="#main-content"> Hopp til hovedinnhold </a>
 
     <header id="header"></header>
 
-    <main id="main-content">
-        <h1>Spørsmål og svar</h1>
+    <main id="main-content" class="faq-page" tabindex="-1">
+      <div class="container faq-content">
+        <h1 class="faq-page-title">Ofte stilte spørsmål</h1>
+
+        <!-- FAQ categories -->
+
+        <div class="faq-groups" data-faq></div>
+
+        <!-- Contact -->
+
+        <section class="faq-contact" aria-label="Flere spørsmål">
+          <p>
+            Fant du ikke det du lette etter kan du
+            <a href="/kontakt/#contact-form">kontakte oss.</a>
+          </p>
+
+          <a class="faq-contact-button" href="/kontakt/#contact-form"> Kontakt oss! </a>
+        </section>
+      </div>
+
+      <!-- Back to top -->
+
+      <div class="container faq-bottom">
+        <a class="faq-back-top" href="#top" aria-label="Til toppen av nettsiden">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 21V3M3 12l9-9 9 9" />
+          </svg>
+        </a>
+      </div>
     </main>
 
     <footer id="footer"></footer>
-</body>
+  </body>
 </html>
