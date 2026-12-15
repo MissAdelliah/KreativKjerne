@@ -92,7 +92,6 @@
   object-fit: contain;
   object-position: center;
 
-  filter: grayscale(100%);
   opacity: 0.8;
 
   transition:
