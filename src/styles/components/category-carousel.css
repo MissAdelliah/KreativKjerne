@@ -1,0 +1,156 @@
+/* Category carousel */
+
+.category-carousel {
+  --category-speed: 22s;
+  --category-gap: 0.375rem;
+
+  display: grid;
+  gap: var(--category-gap);
+
+  width: 100%;
+  min-width: 0;
+  margin-block: 0.5rem;
+
+  overflow: hidden;
+}
+
+/* Visible area */
+
+.category-viewport {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+/* Animated tracks */
+
+.category-track {
+  display: flex;
+  width: max-content;
+
+  animation: category-scroll var(--category-speed) linear infinite;
+}
+
+.category-track--left {
+  animation-direction: normal;
+}
+
+.category-track--right {
+  animation-direction: reverse;
+  animation-duration: 26s;
+}
+
+/* Category groups */
+
+.category-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--category-gap);
+
+  margin: 0;
+  padding: 0 var(--category-gap) 0 0;
+
+  list-style: none;
+}
+
+/* Individual pills */
+
+.category-group li {
+  flex-shrink: 0;
+
+  padding: 0.3rem 0.85rem;
+
+  color: var(--color-text);
+  background-color: transparent;
+
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-pill);
+
+  font-size: 0.75rem;
+  font-weight: 400;
+
+  white-space: nowrap;
+}
+
+/* Animation */
+
+@keyframes category-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause on hover */
+
+@media (hover: hover) {
+  .category-carousel:hover .category-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Manual pause */
+
+.category-carousel.is-paused .category-track {
+  animation-play-state: paused;
+}
+
+.category-animation-toggle {
+  justify-self: end;
+
+  min-height: 1.5rem;
+  padding: 0.25rem;
+
+  background: transparent;
+  color: var(--color-muted);
+  border: none;
+
+  font-size: 0.6875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.category-animation-toggle:hover,
+.category-animation-toggle[aria-pressed="true"] {
+  color: var(--color-brand);
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .category-carousel .category-track {
+    animation: none;
+    width: 100%;
+  }
+
+  .category-viewport {
+    mask-image: none;
+  }
+
+  .category-group {
+    flex-wrap: wrap;
+    flex: 1;
+    justify-content: flex-start;
+
+    min-width: 0;
+    padding: 0;
+  }
+
+  .category-group li {
+    white-space: normal;
+  }
+
+  .category-group[aria-hidden="true"],
+  .category-group li[aria-hidden="true"],
+  .category-animation-toggle {
+    display: none;
+  }
+}

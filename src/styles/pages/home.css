@@ -99,25 +99,6 @@
   }
 }
 
-.brand-pause {
-  display: block;
-  margin: 0.35rem auto 0;
-  min-height: 2rem;
-  padding: 0.25rem 0.5rem;
-
-  color: var(--color-muted);
-  background: transparent;
-  border: none;
-
-  font-size: 0.75rem;
-  text-decoration: underline;
-}
-
-.brand-pause:hover,
-.brand-pause[aria-pressed="true"] {
-  color: var(--color-brand);
-}
-
 /* ========================================
    DESKTOP STATEMENT
 ======================================== */
@@ -649,12 +630,16 @@
   /* Back to top */
 
   .back-top {
+    position: fixed;
+    right: 2rem;
+    bottom: 2rem;
+    z-index: 900;
+
     display: grid;
     place-items: center;
 
-    width: 2.75rem;
-    height: 2.75rem;
-    margin: 1.25rem 0 0 auto;
+    width: 3rem;
+    height: 3rem;
 
     background-color: color-mix(in srgb, var(--color-brand) 18%, white);
 
@@ -668,12 +653,23 @@
       transform var(--transition);
   }
 
+  .back-top .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
   .back-top:hover {
     background-color: var(--color-brand);
     color: var(--color-white);
-    transform: translateY(-0.2rem);
+    transform: translateY(-0.25rem);
+  }
+
+  .back-top:active {
+    transform: scale(0.95);
   }
 }
+
+/* REDUCED MOTION */
 
 /* ========================================
    REDUCED MOTION
@@ -689,8 +685,7 @@
   }
 
   .brand-list[aria-hidden="true"],
-  .brand-list > li[aria-hidden="true"],
-  .brand-pause {
+  .brand-list > li[aria-hidden="true"] {
     display: none;
   }
 }

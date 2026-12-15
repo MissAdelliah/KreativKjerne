@@ -150,3 +150,20 @@
     width: 6.5rem;
   }
 }
+/* Social media visibility */
+
+@media (max-width: 47.999rem) {
+  .footer-social-desktop {
+    display: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  .footer-social-mobile {
+    display: none;
+  }
+
+  .footer-social-desktop {
+    display: flex;
+  }
+}

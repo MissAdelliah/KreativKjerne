@@ -40,9 +40,8 @@ function renderBrandGroup(duplicate = false) {
 function initBrandCarousel() {
   const strip = document.querySelector(".brand-strip");
   const track = strip?.querySelector("[data-brand-track]");
-  const pauseButton = strip?.querySelector(".brand-pause");
 
-  if (!strip || !track || !pauseButton || !brands.length) {
+  if (!strip || !track || !brands.length) {
     return;
   }
 
@@ -52,13 +51,6 @@ function initBrandCarousel() {
   `;
 
   strip.classList.add("is-ready");
-  pauseButton.hidden = false;
-
-  pauseButton.addEventListener("click", () => {
-    const paused = strip.classList.toggle("is-paused");
-
-    pauseButton.setAttribute("aria-pressed", String(paused));
-  });
 }
 
 function initHomeIcons() {
