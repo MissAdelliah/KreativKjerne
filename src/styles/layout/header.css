@@ -34,7 +34,7 @@
 /* Current page */
 
 .header-page {
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 500;
   text-transform: uppercase;
 }
@@ -200,7 +200,7 @@
 
   .header-inner .header-contact {
     display: inline-flex;
-    font-size: 0.875rem;
+    font-size: 1rem;
     white-space: nowrap;
   }
 }
