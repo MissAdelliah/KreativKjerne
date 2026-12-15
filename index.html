@@ -1,21 +1,188 @@
-﻿<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="nb">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hjem | Kreativ Kjerne</title>
-    <link rel="stylesheet" href="/src/styles/index.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Kreativ Kjerne AS – autentisk UGC, innholdsproduksjon, 3D-design og 3D-print."
+    />
+
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <title>Kreativ Kjerne | UGC og 3D-print</title>
+
+    <link rel="icon" type="image/webp" href="/assets/logos/logo-mark.webp" />
+
+    <link rel="stylesheet" href="/src/styles/index.css" />
     <script type="module" src="/src/main.js"></script>
-</head>
-<body data-page="home">
-    <a class="skip-link" href="#main-content">Hopp til hovedinnhold</a>
+  </head>
+
+  <body data-page="home" id="top">
+    <a class="skip-link" href="#main-content"> Hopp til hovedinnhold </a>
 
     <header id="header"></header>
 
-    <main id="main-content">
-        <h1>Hjem</h1>
+    <main id="main-content" tabindex="-1">
+      <h1 class="visually-hidden">Kreativ Kjerne – UGC og 3D-print</h1>
+
+      <!-- Hero -->
+
+      <div class="home-hero">
+        <div class="media-placeholder">
+          <span data-placeholder-icon>Hero-bilde</span>
+        </div>
+      </div>
+
+      <!-- Brand carousel -->
+
+      <section class="brand-strip" aria-label="Samarbeidspartnere">
+        <div class="brand-viewport">
+          <div class="brand-track" data-brand-track></div>
+        </div>
+
+        <button class="brand-pause" type="button" aria-pressed="false" hidden>
+          Pause logorullering
+        </button>
+      </section>
+
+      <!-- Statement -->
+
+      <p class="home-statement">
+        «Et kreativt studio som forteller historier og designer produkter»
+      </p>
+
+      <!-- Services -->
+
+      <section class="container home-services" aria-labelledby="services-title">
+        <h2 class="eyebrow" id="services-title">Velg mellom våre tjenester</h2>
+
+        <div class="service-grid">
+          <a class="service-card" href="/ugc/madeleine/">
+            <div class="media-placeholder">
+              <span data-placeholder-icon>UGC-bilde</span>
+            </div>
+
+            <div class="service-content">
+              <h3>
+                UGC &amp; Innholdsproduksjon
+                <span data-arrow></span>
+              </h3>
+
+              <p>
+                Autentisk, salgsdrivende videoinnhold for TikTok, Instagram Reels og Meta-annonser –
+                produsert av ekte innholdsskapere som kjenner plattformene.
+              </p>
+            </div>
+          </a>
+
+          <a class="service-card" href="/3d-print/">
+            <div class="media-placeholder">
+              <span data-placeholder-icon>3D-print-bilde</span>
+            </div>
+
+            <div class="service-content">
+              <h3>
+                3D – Design og Print
+                <span data-arrow></span>
+              </h3>
+
+              <p>
+                Oppdag ferdige 3D-printede produkter og skreddersydde løsninger utviklet etter dine
+                behov. Vi hjelper deg med å gjøre ideen din til et fysisk produkt.
+              </p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- About the team -->
+
+      <section class="home-team" id="om-oss" aria-labelledby="team-heading">
+        <div class="container">
+          <div class="team-gallery" aria-label="Bilder av teamet">
+            <div class="media-placeholder">
+              <span data-placeholder-icon>Bilde 1</span>
+            </div>
+
+            <div class="media-placeholder">
+              <span data-placeholder-icon>Bilde 2</span>
+            </div>
+
+            <div class="media-placeholder">
+              <span data-placeholder-icon>Bilde 3</span>
+            </div>
+
+            <div class="media-placeholder">
+              <span data-placeholder-icon>Bilde 4</span>
+            </div>
+          </div>
+
+          <h2 class="eyebrow" id="team-heading">Møt teamet</h2>
+
+          <p class="team-title">
+            To kjerneverdier,<br />
+            En felles lidenskap
+          </p>
+
+          <div class="team-copy">
+            <p>
+              Vi er Daniel og Madeleine – et par bak Kreativ Kjerne. Vi lager autentisk UGC-innhold
+              for merkevarer som vil nå folk på TikTok og Instagram på en ekte og troverdig måte.
+            </p>
+
+            <p>Vi produserer og designer 3D-produkter og tar imot henvendelser.</p>
+          </div>
+
+          <div class="team-social"></div>
+        </div>
+      </section>
+
+      <!-- Contact section -->
+
+      <section class="home-contact" id="kontakt" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="contact-intro">
+            <h2 id="contact-heading">Henvendelser for UGC &amp; 3D-printing</h2>
+
+            <p>
+              Send oss en brief, en produktlinje eller noen setninger om det du jobber med.
+              <br />
+              Vi svarer innen tre virkedager.
+            </p>
+          </div>
+
+          <div class="contact-layout">
+            <div class="contact-process">
+              <p class="eyebrow">Kom i gang</p>
+
+              <h3>Prosessen er enkel</h3>
+
+              <p>
+                Fortell oss om kampanjen din, og vi setter deg i kontakt med riktig skaper innen tre
+                virkedager. Ingen forpliktelser.
+              </p>
+
+              <p class="process-label">UGC og 3D – Print</p>
+
+              <ol class="process-list">
+                <li>Send oss ideen din</li>
+                <li>Vi matcher deg med riktig skaper</li>
+                <li>Vi vurderer</li>
+                <li>Innholdet produseres og leveres</li>
+              </ol>
+            </div>
+
+            <div data-contact-form="general"></div>
+          </div>
+
+          <a class="back-top" href="#top" aria-label="Til toppen av nettsiden"></a>
+        </div>
+      </section>
     </main>
 
     <footer id="footer"></footer>
-</body>
+  </body>
 </html>

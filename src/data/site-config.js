@@ -18,9 +18,9 @@ export const siteConfig = {
   },
 
   instagram: "https://www.instagram.com/kreativkjerne/",
-  tiktok: "https://www.tiktok.com/@kreativkjerne",
+  tiktok: "https://www.tiktok.com/@kreativ.kjerne",
 
   socialHandle: "@kreativkjerne",
 
-  shopifyUrl: "",
+  shopifyUrl: "https://kreativkjerne.myshopify.com/",
 };

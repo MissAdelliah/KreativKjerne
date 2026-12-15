@@ -25,25 +25,26 @@ export function socialLinks({ showHandle = false } = {}) {
     .join("");
 }
 
-function contactItem(value, label, type) {
-  const safeValue = escapeHtml(value);
+function contactItem(value, label, type, placeholder = "") {
+  const displayValue = escapeHtml(value || placeholder);
+
+  const target =
+    type === "mail" ? escapeHtml(value) : escapeHtml((value || "").replace(/[^+\d]/g, ""));
 
   const prefix = type === "mail" ? "mailto:" : "tel:";
 
-  const target = type === "mail" ? safeValue : escapeHtml(value.replace(/[^+\d]/g, ""));
-
   return `
-    <li>
+    <li class="contact-item contact-item--${type}">
       ${icon(type)}
 
       <span>
         ${
           value
-            ? `<a href="${prefix}${target}">${safeValue}</a>`
-            : `${escapeHtml(label)} – avklares`
+            ? `<a href="${prefix}${target}">${displayValue}</a>`
+            : `<span class="contact-placeholder">${displayValue}</span>`
         }
 
-        ${value && type === "call" ? ` – ${escapeHtml(label)}` : ""}
+        ${type === "call" ? ` – ${escapeHtml(label)}` : ""}
       </span>
     </li>
   `;
@@ -90,28 +91,25 @@ export function renderFooter(element) {
         <h2>Navigasjon</h2>
 
         <ul>
-          <li><a href="/#om-oss">Om oss</a></li>
-
+          <li>
+            <a href="/#om-oss">Om oss</a>
+          </li>
           <li>
             <a href="/ugc/madeleine/">
               Portefølje Madeleine
             </a>
           </li>
-
           <li>
             <a href="/ugc/daniel/">
               Portefølje Daniel
             </a>
           </li>
-
           <li>
             <a href="/3d-print/">3D – Print</a>
           </li>
-
           <li>
             <a href="/qa/">Spørsmål</a>
           </li>
-
           <li>
             <a href="/personvern/">Personvern</a>
           </li>
@@ -130,15 +128,30 @@ export function renderFooter(element) {
         <h2>Kontaktinformasjon</h2>
 
         <ul>
-          ${contactItem(siteConfig.email, "Kontakt", "mail")}
+          ${contactItem(siteConfig.email, "Kontakt", "mail", siteConfig.placeholders.email)}
 
-          ${contactItem(siteConfig.madeleineEmail, "Madeleine", "mail")}
+          ${contactItem(
+            siteConfig.madeleineEmail,
+            "Madeleine",
+            "mail",
+            siteConfig.placeholders.madeleineEmail,
+          )}
 
-          ${contactItem(siteConfig.danielEmail, "Daniel", "mail")}
+          ${contactItem(
+            siteConfig.danielEmail,
+            "Daniel",
+            "mail",
+            siteConfig.placeholders.danielEmail,
+          )}
 
-          ${contactItem(siteConfig.madeleinePhone, "Madeleine", "call")}
+          ${contactItem(
+            siteConfig.madeleinePhone,
+            "Madeleine",
+            "call",
+            siteConfig.placeholders.phone,
+          )}
 
-          ${contactItem(siteConfig.danielPhone, "Daniel", "call")}
+          ${contactItem(siteConfig.danielPhone, "Daniel", "call", siteConfig.placeholders.phone)}
         </ul>
       </div>
 
