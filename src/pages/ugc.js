@@ -3,8 +3,8 @@ import { portfolios } from "../data/portfolio.js";
 
 import { renderProfileSwitch } from "../components/ugc/profile-switch.js";
 import { renderProfile } from "../components/ugc/profile.js";
-import { renderBrandCarousel } from "../components/ugc/brand-carousel.js";
-import { initCategoryCarousel } from "../components/ugc/category-carousel.js";
+
+import { renderBrandCarousel, initBrandCarousel } from "../components/ugc/brand-carousel.js";
 
 import {
   renderVideoPortfolio,
@@ -66,8 +66,8 @@ export function initUGC() {
     type: profile.formType,
   });
 
+  initBrandCarousel(root);
   initPortfolioVideos(root);
-  initCategoryCarousel(root);
 
   const backTop = root.querySelector(".ugc-back-top");
 

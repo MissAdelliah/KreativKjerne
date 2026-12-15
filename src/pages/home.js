@@ -1,57 +1,6 @@
-import { brands } from "../data/brands.js";
-import { escapeHtml } from "../utils/dom.js";
 import { icon } from "../components/ui/icons.js";
 import { socialLinks } from "../components/layout/footer.js";
-
-function renderBrand(brand, decorative = false) {
-  const name = escapeHtml(brand.name);
-  const image = escapeHtml(brand.image);
-
-  return `
-    <li ${decorative ? 'aria-hidden="true"' : ""}>
-      ${
-        image
-          ? `
-            <img
-              src="${image}"
-              alt="${decorative ? "" : name}"
-              decoding="async"
-            >
-          `
-          : `<span class="brand-placeholder">${name}</span>`
-      }
-    </li>
-  `;
-}
-
-function renderBrandGroup(duplicate = false) {
-  return `
-    <ul
-      class="brand-list"
-      ${duplicate ? 'aria-hidden="true"' : ""}
-    >
-      ${brands.map((brand) => renderBrand(brand, duplicate)).join("")}
-
-      ${brands.map((brand) => renderBrand(brand, true)).join("")}
-    </ul>
-  `;
-}
-
-function initBrandCarousel() {
-  const strip = document.querySelector(".brand-strip");
-  const track = strip?.querySelector("[data-brand-track]");
-
-  if (!strip || !track || !brands.length) {
-    return;
-  }
-
-  track.innerHTML = `
-    ${renderBrandGroup()}
-    ${renderBrandGroup(true)}
-  `;
-
-  strip.classList.add("is-ready");
-}
+import { initBrandCarousel } from "../components/ugc/brand-carousel.js";
 
 function initHomeIcons() {
   document.querySelectorAll("[data-placeholder-icon]").forEach((element) => {

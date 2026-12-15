@@ -11,9 +11,7 @@ function renderCategoryGroup(categories, duplicate = false) {
       ${repeatedCategories
         .map(
           (category, index) => `
-            <li
-              ${index >= categories.length ? 'aria-hidden="true"' : ""}
-            >
+            <li ${index >= categories.length ? 'aria-hidden="true"' : ""}>
               ${escapeHtml(category)}
             </li>
           `,
@@ -52,30 +50,6 @@ export function renderCategoryCarousel(categories) {
     >
       ${renderCategoryRow(firstRow, "left")}
       ${renderCategoryRow(secondRow, "right")}
-
-      <button
-        type="button"
-        class="category-animation-toggle"
-        aria-pressed="false"
-      >
-        Pause animasjon
-      </button>
     </div>
   `;
-}
-
-export function initCategoryCarousel(element) {
-  const carousels = element.querySelectorAll(".category-carousel");
-
-  carousels.forEach((carousel) => {
-    const button = carousel.querySelector(".category-animation-toggle");
-
-    if (!button) return;
-
-    button.addEventListener("click", () => {
-      const paused = carousel.classList.toggle("is-paused");
-
-      button.setAttribute("aria-pressed", String(paused));
-    });
-  });
 }
